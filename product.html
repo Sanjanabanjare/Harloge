@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pdTitle">Timepiece | HORLOGE — Beyond Time</title>
+<meta name="description" id="pdDesc" content="HORLOGE luxury watch — interactive 3D view, full specifications, and secure checkout.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+<script type="application/ld+json" id="pdJsonLd"></script>
+<script type="application/ld+json" id="pdCrumbLd"></script>
+</head>
+<body data-page="product" data-solid="1">
+<main><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="watches.html">Watches</a><span>/</span><span id="crumbName">Timepiece</span></nav>
+  <div class="pd-layout">
+    <div class="pd-viewer">
+      <div class="gal-bar" role="group" aria-label="Product media">
+        <button data-gal="3d" class="active">3D View</button>
+        <button data-gal="p1">Photo 1</button>
+        <button data-gal="p2">Photo 2</button>
+      </div>
+      <div class="pd-canvas-wrap" id="pdCanvasWrap">
+        <canvas id="viewerCanvas" aria-label="Interactive 3D watch viewer"></canvas>
+        <div class="pd-hotspots" id="pdHotspots" aria-hidden="true"></div>
+      </div>
+      <div class="gal-photo" id="galPhoto" hidden><img id="galImg" alt=""></div>
+      <div class="viewer-bar" id="viewerBar">
+        <button data-view="front" class="active">Front</button>
+        <button data-view="back">Caseback</button>
+        <button data-view="side">Profile</button>
+        <button data-view="wrist">On wrist</button>
+        <button data-view="exploded">Exploded</button>
+        <button data-live="time" id="liveTimeBtn" aria-pressed="false">Live time</button>
+        <button id="setTimeBtn" aria-pressed="false" title="Pull the crown, then drag on the watch to set the time">Set time</button>
+        <button id="nightBtn" aria-pressed="false" title="See the lume glow in the dark">Night view</button>
+        <button id="lightBtn" title="Switch lighting: Studio / Dramatic / Daylight">Light: Studio</button>
+        <button id="chronoBtn" hidden>Start chrono</button>
+        <button id="chronoResetBtn" hidden>Reset</button>
+        <button id="snapBtn" title="Download a transparent PNG of this view">Save image</button>
+      </div>
+      <p class="viewer-note" id="viewerNote">Drag to rotate · Scroll to zoom · Live 3D render of this reference</p>
+      <p class="moon-line" id="moonLine" hidden></p>
+      <p class="moon-line" id="chronoLine" hidden aria-live="off"></p>
+      <p class="explode-caption" id="explodeCaption" hidden></p>
+    </div>
+    <div class="pd-info">
+      <div class="coll" id="pdColl"></div>
+      <h1 id="pdName"></h1>
+      <p class="pd-tag" id="pdTag"></p>
+      <p class="pd-sku" id="pdSku" style="font-size:11px;color:var(--faint);letter-spacing:.14em;margin-top:6px"></p>
+      <div class="pd-price" id="pdPrice"></div>
+      <div class="emi-estimate" id="emiEstimate" aria-live="polite"></div>
+      <p class="pd-tax">Inclusive of all taxes · Complimentary insured shipping</p>
+      <p class="pd-desc" id="pdDescText"></p>
+      <div class="variant-row" id="dialRow"><span class="vlabel">Dial — <b id="dialName"></b></span><div class="swatches" id="dialSw"></div></div>
+      <div class="variant-row" id="strapRow"><span class="vlabel">Strap — <b id="strapName"></b></span><div class="strap-opts" id="strapOpts"></div></div>
+      <div class="stock" id="pdStock"><span class="dot"></span><span id="pdStockTxt"></span></div>
+      <div class="buy-row">
+        <div class="qty"><button id="qMinus" aria-label="Decrease quantity">−</button><span id="qVal">1</span><button id="qPlus" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-gold" id="pdAdd" style="flex:1">Add to Bag <span class="arr">→</span></button>
+      </div>
+      <div class="pd-actions">
+        <button class="btn btn-ghost btn-sm" id="pdBuy">Buy Now</button>
+        <button class="btn btn-ghost btn-sm" id="pdWish">♡ Wishlist</button>
+        <button class="btn btn-ghost btn-sm" id="pdCompare">⇄ Compare</button>
+      </div>
+      <div style="margin-top:12px"><button class="link-u" id="sizeGuideBtn" style="background:none;border:0;cursor:pointer;font-size:11px">Size & fit guide →</button></div>
+      <div class="pd-trust">
+        <div><b>5–8 yrs</b>International warranty</div>
+        <div><b>14 days</b>Complimentary returns</div>
+        <div><b>Insured</b>Global delivery</div>
+      </div>
+      <div class="pin-check" style="margin-top:26px">
+        <div class="eyebrow" style="margin-bottom:10px">Delivery Estimate</div>
+        <div class="pin-row">
+          <input id="pinInput" inputmode="numeric" maxlength="6" placeholder="PIN code" aria-label="Delivery PIN code">
+          <button class="btn btn-ghost btn-sm" id="pinBtn">Check</button>
+        </div>
+        <div class="pin-result" id="pinResult" aria-live="polite"></div>
+      </div>
+      <div class="accordion" id="pdAcc"></div>
+    </div>
+  </div>
+  <section class="related" id="revSection">
+    <div class="eyebrow">Owner Reviews</div>
+    <h2 class="sec-title" style="font-size:36px">Worn & <em>judged.</em></h2>
+    <div id="revList" style="margin-top:34px"></div>
+    <div id="revForm" style="margin-top:10px"></div>
+  </section>
+  <section class="related">
+    <div class="eyebrow">You may also consider</div>
+    <h2 class="sec-title" style="font-size:36px">Related <em>timepieces.</em></h2>
+    <div class="p-grid" id="relatedGrid" style="margin-top:40px"></div>
+  </section>
+  <section class="related" id="altPriceSec" hidden>
+    <div class="eyebrow">Alternative prices</div>
+    <h2 class="sec-title" style="font-size:36px">More <em>options.</em></h2>
+    <p style="color:var(--muted);font-size:14px;margin:8px 0 0">Similar style, different budget.</p>
+    <div class="p-grid" id="altPriceGrid" style="margin-top:40px"></div>
+  </section>
+  <section class="related" id="collSec" hidden>
+    <div class="eyebrow">Complete your collection</div>
+    <h2 class="sec-title" style="font-size:36px">Pairs <em>well with.</em></h2>
+    <p style="color:var(--muted);font-size:14px;margin:8px 0 0">A different character to complement this piece.</p>
+    <div class="p-grid" id="collGrid" style="margin-top:40px"></div>
+  </section>
+</div></main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=20261205-set-time"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+  import {Watch3D} from './assets/js/watch3d.js?v=luxe-20261205';
+  window.__initViewer = (canvas, product, opts) => Watch3D.viewer(canvas, product, Object.assign({
+    onFallback(){ const n=document.getElementById('viewerNote'); if(n) n.textContent='3D unavailable — showing photography.'; const img=document.createElement('img'); img.src=product.img; img.alt=product.name; img.style.cssText='width:100%;height:520px;object-fit:cover'; canvas.replaceWith(img); }
+  }, opts||{}));
+</script>
+</body>
+</html>

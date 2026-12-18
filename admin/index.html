@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORLOGE Admin — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  body { background: #0e0e11; color: #f5f1e8; font-family: Manrope, sans-serif; }
+  .admin-shell { display: flex; min-height: 100vh; }
+  .admin-sidebar { width: 260px; background: #131316; border-right: 1px solid #2a2a2e; padding: 24px 0; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+  .admin-sidebar .brand { padding: 0 24px 24px; border-bottom: 1px solid #2a2a2e; }
+  .admin-sidebar .brand h1 { font-family: 'Cormorant Garamond', serif; font-size: 28px; letter-spacing: .2em; color: #c9a86a; margin: 0; }
+  .admin-sidebar .brand small { color: #888; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+  .admin-nav { padding: 16px 12px; }
+  .admin-nav button { display: flex; width: 100%; gap: 12px; align-items: center; background: none; border: none; color: #b8b4a8; padding: 11px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-family: inherit; text-align: left; }
+  .admin-nav button:hover { background: #1e1e22; color: #f5f1e8; }
+  .admin-nav button.active { background: #c9a86a; color: #111; font-weight: 700; }
+  .admin-nav button .ic { font-size: 17px; width: 22px; text-align: center; }
+  .admin-nav .nav-label { padding: 18px 14px 6px; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #666; }
+  .admin-main { flex: 1; padding: 32px 40px; max-width: 1200px; }
+  .admin-main h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin: 0 0 4px; }
+  .admin-main .sub { color: #888; margin-bottom: 28px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #1a1a1e; border: 1px solid #2a2a2e; border-radius: 12px; padding: 22px; }
+  .stat-card .label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: .1em; }
+  .stat-card .value { font-size: 30px; font-weight: 700; margin-top: 6px; }
+  .stat-card .delta { font-size: 12px; color: #c9a86a; margin-top: 4px; }
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+  .admin-table { width: 100%; border-collapse: collapse; background: #1a1a1e; border-radius: 12px; overflow: hidden; }
+  .admin-table th, .admin-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #2a2a2e; font-size: 14px; }
+  .admin-table th { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-table tr:hover td { background: #1e1e22; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .badge.green { background: #1a3a2a; color: #5fdc9a; }
+  .badge.gold { background: #3a2f1a; color: #c9a86a; }
+  .badge.red { background: #3a1a1a; color: #ff8080; }
+  .badge.grey { background: #2a2a2e; color: #aaa; }
+  .admin-actions { display: flex; gap: 8px; }
+  .btn-sm { padding: 6px 14px; font-size: 13px; border-radius: 6px; border: 1px solid #3a3a3e; background: #222226; color: #f5f1e8; cursor: pointer; }
+  .btn-sm:hover { border-color: #c9a86a; }
+  .btn-sm.danger { border-color: #5a2020; color: #ff8080; }
+  .btn-sm.gold { background: #c9a86a; color: #111; border-color: #c9a86a; font-weight: 700; }
+  .admin-form { background: #1a1a1e; border: 1px solid #2a2a2e; border-radius: 12px; padding: 24px; max-width: 640px; margin-bottom: 24px; }
+  .admin-form label { display: block; font-size: 12px; color: #888; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .08em; }
+  .admin-form input, .admin-form select, .admin-form textarea { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid #3a3a3e; background: #111113; color: #f5f1e8; font-size: 14px; font-family: inherit; }
+  .admin-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .admin-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .admin-toolbar input { padding: 10px 14px; border-radius: 8px; border: 1px solid #3a3a3e; background: #111113; color: #f5f1e8; font-size: 14px; min-width: 260px; }
+  .chart-box { background: #1a1a1e; border: 1px solid #2a2a2e; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .chart-box h3 { margin: 0 0 16px; font-size: 16px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }
+  .bar-row .d { width: 90px; color: #888; flex-shrink: 0; }
+  .bar-row .bar { height: 18px; background: #c9a86a; border-radius: 4px; min-width: 2px; }
+  .bar-row .v { color: #aaa; }
+  @media (max-width: 900px) { .admin-sidebar { width: 200px; } .admin-main { padding: 20px; } }
+  @media (max-width: 640px) { .admin-shell { flex-direction: column; } .admin-sidebar { width: 100%; height: auto; position: static; } .admin-nav { display: flex; overflow-x: auto; gap: 4px; } .admin-nav button { width: auto; white-space: nowrap; } .admin-nav .nav-label { display: none; } }
+</style>
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="brand"><h1>HORLOGE</h1><small>Admin Console</small></div>
+    <nav class="admin-nav" id="adminNav">
+      <button data-sec="dashboard" class="active"><span class="ic">📊</span> Dashboard</button>
+      <button data-sec="orders"><span class="ic">📦</span> Orders</button>
+      <button data-sec="products"><span class="ic">⌚</span> Products</button>
+      <button data-sec="inventory"><span class="ic">📋</span> Inventory</button>
+      <div class="nav-label">Catalogue</div>
+      <button data-sec="categories"><span class="ic">🏷️</span> Categories</button>
+      <button data-sec="brands"><span class="ic">✦</span> Brands</button>
+      <div class="nav-label">Customers &amp; Sales</div>
+      <button data-sec="customers"><span class="ic">👥</span> Customers</button>
+      <button data-sec="payments"><span class="ic">💳</span> Payments</button>
+      <button data-sec="returns"><span class="ic">↩️</span> Returns</button>
+      <button data-sec="coupons"><span class="ic">🎟️</span> Coupons</button>
+      <button data-sec="analytics"><span class="ic">📈</span> Analytics</button>
+      <div class="nav-label">System</div>
+      <button data-sec="appointments"><span class="ic">📅</span> Appointments</button>
+      <button id="adminLogout"><span class="ic">🚪</span> Sign Out</button>
+      <button id="backToStore"><span class="ic">←</span> Back to Store</button>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <div id="adminLogin" style="display:none">
+      <h2>Admin Sign In</h2>
+      <p class="sub">Sign in with an admin account to manage the boutique.</p>
+      <div class="admin-form">
+        <label>Email</label><input id="alEmail" type="email" autocomplete="email">
+        <label>Password</label><input id="alPass" type="password" autocomplete="current-password">
+        <p id="alErr" style="color:#ff8080;min-height:20px"></p>
+        <button class="btn-sm gold" id="alBtn" style="padding:12px 28px">Sign In</button>
+      </div>
+    </div>
+    <div id="adminApp" style="display:none">
+      <section class="admin-section active" id="sec-dashboard">
+        <h2>Dashboard</h2><p class="sub">Overview of your boutique</p>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="chart-box"><h3>Recent Orders</h3><div id="dashOrders"></div></div>
+        <div class="chart-box"><h3>Low Stock Alerts</h3><div id="dashLowStock"></div></div>
+      </section>
+      <section class="admin-section" id="sec-orders">
+        <h2>Orders</h2><p class="sub">View and update customer orders</p>
+        <div class="admin-toolbar"><input id="orderSearch" placeholder="Search by order ID or email…"></div>
+        <div id="ordersTable"></div>
+      </section>
+      <section class="admin-section" id="sec-products">
+        <h2>Products</h2><p class="sub">Add, edit and delete watches</p>
+        <div class="admin-toolbar"><button class="btn-sm gold" id="newProductBtn">+ Add Watch</button><input id="prodSearch" placeholder="Search watches…"></div>
+        <div id="productForm" style="display:none"></div>
+        <div id="productsTable"></div>
+      </section>
+      <section class="admin-section" id="sec-inventory">
+        <h2>Inventory</h2><p class="sub">Stock levels and movements</p>
+        <div id="inventoryTable"></div>
+        <div class="chart-box" style="margin-top:24px"><h3>Recent Stock Movements</h3><div id="stockMoves"></div></div>
+      </section>
+      <section class="admin-section" id="sec-categories">
+        <h2>Categories</h2><p class="sub">Manage product categories</p>
+        <div class="admin-toolbar"><button class="btn-sm gold" id="newCatBtn">+ Add Category</button></div>
+        <div id="catForm" style="display:none"></div>
+        <div id="categoriesTable"></div>
+      </section>
+      <section class="admin-section" id="sec-brands">
+        <h2>Brands</h2><p class="sub">Manage brands</p>
+        <div class="admin-toolbar"><button class="btn-sm gold" id="newBrandBtn">+ Add Brand</button></div>
+        <div id="brandForm" style="display:none"></div>
+        <div id="brandsTable"></div>
+      </section>
+      <section class="admin-section" id="sec-customers">
+        <h2>Customers</h2><p class="sub">Registered customers and their orders</p>
+        <div id="customersTable"></div>
+      </section>
+      <section class="admin-section" id="sec-payments">
+        <h2>Payments &amp; Refunds</h2><p class="sub">All payment transactions</p>
+        <div id="paymentsTable"></div>
+      </section>
+      <section class="admin-section" id="sec-returns">
+        <h2>Return Requests</h2><p class="sub">Approve or reject returns</p>
+        <div id="returnsTable"></div>
+      </section>
+      <section class="admin-section" id="sec-coupons">
+        <h2>Coupons &amp; Discounts</h2><p class="sub">Create and manage coupon codes</p>
+        <div class="admin-toolbar"><button class="btn-sm gold" id="newCouponBtn">+ Create Coupon</button></div>
+        <div id="couponForm" style="display:none"></div>
+        <div id="couponsTable"></div>
+      </section>
+      <section class="admin-section" id="sec-analytics">
+        <h2>Sales Analytics</h2><p class="sub">Revenue, orders and trends</p>
+        <div class="stat-grid" id="analyticsStats"></div>
+        <div class="chart-box"><h3>Revenue — Last 30 Days</h3><div id="revenueChart"></div></div>
+        <div class="chart-box"><h3>Top Products</h3><div id="topProducts"></div></div>
+      </section>
+      <section class="admin-section" id="sec-appointments">
+        <h2>Appointments</h2><p class="sub">Boutique visit bookings</p>
+        <div id="appointmentsTable"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="admin.js"></script>
+</body>
+</html>

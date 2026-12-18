@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#090a0d"/><stop offset=".28" stop-color="#252326"/><stop offset=".53" stop-color="#101114"/><stop offset=".78" stop-color="#302b25"/><stop offset="1" stop-color="#0a0b0e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bb"/><stop offset=".18" stop-color="#9b7137"/><stop offset=".38" stop-color="#f1d28a"/><stop offset=".58" stop-color="#795324"/><stop offset=".8" stop-color="#e2be74"/><stop offset="1" stop-color="#6e4d23"/></linearGradient>
+    <radialGradient id="dial" cx=".34" cy=".24" r=".85"><stop stop-color="#34343a"/><stop offset=".62" stop-color="#131419"/><stop offset="1" stop-color="#07080b"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e4b9"/><stop offset=".23" stop-color="#8b6738"/><stop offset=".48" stop-color="#ead39e"/><stop offset=".7" stop-color="#72532e"/><stop offset="1" stop-color="#d6b775"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="27"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <ellipse cx="760" cy="700" rx="270" ry="68" fill="#000" opacity=".72" filter="url(#shadow)"/>
+  <ellipse cx="790" cy="452" rx="340" ry="350" fill="#b68b4d" opacity=".09" filter="url(#glow)"/>
+  <g transform="rotate(-13 770 450)">
+    <path d="M650 40Q770 5 890 40L858 253H682L650 40Z" fill="url(#strap)" stroke="#655033" stroke-width="8"/>
+    <path d="M686 65L708 244M724 54L742 244M762 49V244M800 52L790 244M838 64L820 244" stroke="#71634b" stroke-opacity=".45" stroke-width="5"/>
+    <path d="M688 646H852L890 864Q770 895 650 864L688 646Z" fill="url(#strap)" stroke="#655033" stroke-width="8"/>
+    <path d="M706 663L680 847M742 653L726 855M780 650V860M818 653L834 855M852 663L878 847" stroke="#75634a" stroke-opacity=".5" stroke-width="5"/>
+    <rect x="702" y="203" width="136" height="35" rx="10" fill="url(#gold)" opacity=".82"/>
+    <rect x="702" y="662" width="136" height="30" rx="9" fill="url(#gold)" opacity=".82"/>
+    <circle cx="770" cy="450" r="263" fill="#050609" stroke="#4e3b20" stroke-width="9"/>
+    <circle cx="770" cy="450" r="246" fill="url(#gold)" stroke="#f5dc9f" stroke-width="3"/>
+    <circle cx="770" cy="450" r="225" fill="#111216" stroke="#4d3b24" stroke-width="9"/>
+    <circle cx="770" cy="450" r="207" fill="url(#dial)" stroke="#d4b470" stroke-width="2"/>
+    <circle cx="770" cy="450" r="190" stroke="#b6965a" stroke-opacity=".5" stroke-width="1.5"/>
+    <g fill="#e9d09a">
+      <path d="M760 278h20l7 44h-34z"/><path d="M760 278h20l7 44h-34z" transform="rotate(30 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(60 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(90 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(120 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(150 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(180 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(210 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(240 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(270 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(300 770 450)"/><path d="M760 278h20l7 44h-34z" transform="rotate(330 770 450)"/>
+    </g>
+    <g stroke="#d8bd83" stroke-width="2" opacity=".6">
+      <path d="M770 252v12M770 252v12" transform="rotate(6 770 450)"/><path d="M770 252v12" transform="rotate(12 770 450)"/><path d="M770 252v12" transform="rotate(18 770 450)"/><path d="M770 252v12" transform="rotate(24 770 450)"/><path d="M770 252v12" transform="rotate(36 770 450)"/><path d="M770 252v12" transform="rotate(42 770 450)"/><path d="M770 252v12" transform="rotate(48 770 450)"/><path d="M770 252v12" transform="rotate(54 770 450)"/><path d="M770 252v12" transform="rotate(66 770 450)"/><path d="M770 252v12" transform="rotate(72 770 450)"/><path d="M770 252v12" transform="rotate(78 770 450)"/><path d="M770 252v12" transform="rotate(84 770 450)"/><path d="M770 252v12" transform="rotate(96 770 450)"/><path d="M770 252v12" transform="rotate(102 770 450)"/><path d="M770 252v12" transform="rotate(108 770 450)"/><path d="M770 252v12" transform="rotate(114 770 450)"/><path d="M770 252v12" transform="rotate(126 770 450)"/><path d="M770 252v12" transform="rotate(132 770 450)"/><path d="M770 252v12" transform="rotate(138 770 450)"/><path d="M770 252v12" transform="rotate(144 770 450)"/><path d="M770 252v12" transform="rotate(156 770 450)"/><path d="M770 252v12" transform="rotate(162 770 450)"/><path d="M770 252v12" transform="rotate(168 770 450)"/><path d="M770 252v12" transform="rotate(174 770 450)"/>
+    </g>
+    <text x="770" y="366" fill="#ead6a6" font-family="Georgia,serif" font-size="17" letter-spacing="5" text-anchor="middle">HORLOGE</text>
+    <text x="770" y="390" fill="#a9956c" font-family="Arial,sans-serif" font-size="8" letter-spacing="3" text-anchor="middle">GENÈVE · EST. 1962</text>
+    <circle cx="770" cy="449" r="33" fill="#101116" stroke="#b59050" stroke-width="2"/>
+    <path d="M770 449L718 375" stroke="url(#steel)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M770 449L838 386" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M770 449L898 515" stroke="#e4d6b6" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="770" cy="449" r="8" fill="#f2dda9"/>
+    <circle cx="770" cy="449" r="3" fill="#17130d"/>
+    <circle cx="770" cy="549" r="38" fill="#111217" stroke="#8b6d3c" stroke-width="2"/>
+    <path d="M771 549A25 25 0 1 1 789 572A19 19 0 1 0 771 549Z" fill="#e5d3a7"/>
+    <text x="770" y="615" fill="#a9956c" font-family="Arial,sans-serif" font-size="8" letter-spacing="3" text-anchor="middle">AUTOMATIC · SWISS MADE</text>
+    <rect x="1009" y="419" width="48" height="62" rx="14" fill="url(#gold)" stroke="#f0d99d" stroke-width="3"/>
+    <path d="M1020 432h24M1020 445h24M1020 458h24M1020 471h24" stroke="#59401f" stroke-opacity=".8" stroke-width="3"/>
+    <circle cx="1006" cy="348" r="20" fill="url(#steel)" stroke="#5d4528" stroke-width="4"/>
+    <circle cx="1006" cy="552" r="20" fill="url(#steel)" stroke="#5d4528" stroke-width="4"/>
+    <circle cx="770" cy="450" r="251" stroke="#fff0c3" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+</svg>

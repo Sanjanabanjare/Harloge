@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /checkout.html
+Disallow: /account.html
+Disallow: /cart.html
+
+Sitemap: https://horloge.in/sitemap.xml

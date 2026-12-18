@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Concierge | HORLOGE — Beyond Time</title>
+<meta name="description" content="Find the perfect HORLOGE timepiece as a gift. Tell us about the recipient and occasion.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+<style>
+.gift-step{display:none}.gift-step.on{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body data-page="gift" data-solid="1">
+<main>
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Gift Concierge</div>
+    <h1 class="sec-title">The perfect <em>gift.</em></h1>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Tell us about the recipient. We'll find a timepiece they'll treasure — with gift wrapping and a handwritten note.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:20px"><div class="wrap" style="max-width:860px">
+    <div class="disc-progress" id="giftProg"></div>
+    <div id="giftBox"></div>
+    <div id="giftResults" hidden></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=premium-features-20261110b"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await Api.ready;
+  const box = document.getElementById('giftBox');
+  const results = document.getElementById('giftResults');
+  const prog = document.getElementById('giftProg');
+  const STEPS = [
+    { key:'who', q:'Who is the gift for?', opts:[
+      ['partner','Partner','Spouse, fiancé(e), significant other'],
+      ['parent','Parent','Mother or father'],
+      ['friend','Friend','A close friend'],
+      ['colleague','Colleague','Professional relationship'],
+      ['self','Myself','You deserve it']]},
+    { key:'occasion', q:'What is the occasion?', opts:[
+      ['birthday','Birthday','Another year, well kept'],
+      ['anniversary','Anniversary','Milestones of the heart'],
+      ['wedding','Wedding','The big day'],
+      ['graduation','Graduation','Achievement unlocked'],
+      ['promotion','Promotion','Career milestone'],
+      ['just','Just because','No reason needed']]},
+    { key:'budget', q:'Your gift budget?', opts:[
+      ['b1','Under ₹5,00,000'],['b2','₹5 – 10 lakh'],['b3','₹10 – 15 lakh'],['b4','Above ₹15 lakh']]},
+    { key:'style', q:'Their style?', opts:[
+      ['classic','Classic & elegant'],['modern','Modern & minimal'],
+      ['bold','Bold & distinctive'],['sporty','Active & sporty']]},
+  ];
+  let step = 0; const ans = {};
+  const STYLE_MAP = {heritage:'classic',minimalist:'modern',chronograph:'sporty',royal:'bold',automatic:'sporty',limited:'bold'};
+  const OCC_MATCH = {birthday:['heritage','minimalist','automatic'],anniversary:['royal','limited','heritage'],
+    wedding:['heritage','royal','limited'],graduation:['minimalist','automatic'],promotion:['royal','chronograph'],just:['heritage','minimalist']};
+
+  function score(p){
+    let s = 0; const why = [];
+    if (STYLE_MAP[p.coll]===ans.style){ s+=35; why.push('Matches their '+ans.style+' taste'); }
+    const b = {b1:[0,500000],b2:[500000,1000000],b3:[1000000,1500000],b4:[1500000,1e9]}[ans.budget];
+    if (b && p.price>=b[0] && p.price<b[1]){ s+=30; why.push('Within your gift budget'); }
+    if ((OCC_MATCH[ans.occasion]||[]).includes(p.coll)){ s+=25; why.push('Perfect for '+ans.occasion); }
+    if ((p.occasions||[]).includes('gifting')){ s+=10; why.push('A beloved gift choice'); }
+    return {s, why};
+  }
+  function render(){
+    prog.innerHTML = STEPS.map((_,i)=>`<div class="disc-dot${i<=step?' on':''}"></div>`).join('');
+    if (step>=STEPS.length) return showResults();
+    const st = STEPS[step];
+    box.innerHTML = `<div class="gift-step on">
+      <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:8px">${st.q}</h2>
+      <p style="color:var(--muted);font-size:14px">Step ${step+1} of ${STEPS.length}</p>
+      <div class="disc-opts">${st.opts.map(o=>`
+        <button class="disc-opt" data-v="${o[0]}"><b>${o[1]}</b>${o[2]?`<span>${o[2]}</span>`:''}</button>`).join('')}
+      </div>
+      <div class="disc-nav">${step>0?'<button class="btn btn-ghost btn-sm" id="gBack">← Back</button>':'<span></span>'}</div></div>`;
+    box.querySelectorAll('.disc-opt').forEach(b=>b.addEventListener('click',()=>{ ans[st.key]=b.dataset.v; step++; render(); }));
+    const back = document.getElementById('gBack');
+    if (back) back.addEventListener('click',()=>{ step--; render(); });
+  }
+  function showResults(){
+    box.hidden = true; prog.style.display='none'; results.hidden = false;
+    const ranked = allProducts().map(p=>({p, ...score(p)})).sort((a,b)=>b.s-a.s).slice(0,3);
+    results.innerHTML = `
+      <h2 style="font-family:var(--serif);font-size:32px;text-align:center;margin-bottom:8px">Gift recommendations</h2>
+      <p style="color:var(--muted);text-align:center;margin-bottom:12px">Complimentary gift wrapping (₹1,900) and a handwritten note available at checkout.</p>
+      <div class="p-grid">${ranked.map((r,i)=>{
+        const pct = Math.min(98, 60+Math.round(r.s*0.35));
+        return `<article class="p-card">
+          <div class="p-media" data-goto="product.html?id=${r.p.id}">
+            <img src="${r.p.img}" alt="${r.p.name}" loading="lazy">
+            <span class="p-badge flag">${i===0?'Top Pick':'Pick '+(i+1)}</span></div>
+          <div class="p-info"><div class="coll">${r.p.name}</div>
+            <div class="match-bar"><i style="width:${pct}%"></i></div>
+            <div style="font-size:12px;color:var(--gold-2)">${pct}% match</div>
+            <ul class="why-list">${r.why.map(w=>`<li>✓ ${w}</li>`).join('')}</ul>
+            <div class="p-price">${inr(r.p.price)}</div>
+            <a class="btn btn-gold btn-sm btn-block" href="product.html?id=${r.p.id}" style="margin-top:12px">View & Gift Wrap</a>
+          </div></article>`; }).join('')}</div>
+      <div style="text-align:center;margin-top:32px"><button class="link-u" id="gRetry">↺ Start over</button></div>`;
+    UI.bindCardEvents(results);
+    document.getElementById('gRetry').addEventListener('click',()=>{
+      step=0; Object.keys(ans).forEach(k=>delete ans[k]);
+      results.hidden=true; box.hidden=false; prog.style.display='flex'; render(); });
+  }
+  render();
+});
+</script>
+</body>
+</html>

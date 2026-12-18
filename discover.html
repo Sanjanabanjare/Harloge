@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Watch Discovery | HORLOGE — Beyond Time</title>
+<meta name="description" content="Describe your style, budget, wrist size and purpose. Our discovery engine recommends the perfect HORLOGE timepiece.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+<style>
+.disc-step{display:none}.disc-step.on{display:block;animation:fadeUp .4s ease}
+.disc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:32px 0}
+.disc-opt{border:1px solid var(--line);border-radius:12px;padding:24px 20px;background:rgba(255,255,255,.02);
+  cursor:pointer;transition:all .2s;text-align:left;color:var(--ivory)}
+.disc-opt:hover{border-color:var(--gold-2);transform:translateY(-2px)}
+.disc-opt.sel{border-color:var(--gold-2);background:rgba(201,168,106,.1)}
+.disc-opt b{display:block;font-size:15px;margin-bottom:6px}
+.disc-opt span{font-size:12px;color:var(--muted)}
+.disc-nav{display:flex;justify-content:space-between;margin-top:32px}
+.disc-progress{display:flex;gap:8px;margin-bottom:32px}
+.disc-dot{height:4px;flex:1;background:var(--line);border-radius:2px}
+.disc-dot.on{background:var(--gold-2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.match-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
+.match-bar i{display:block;height:100%;background:var(--gold-2);border-radius:3px}
+.why-list{font-size:13px;color:var(--muted);margin:12px 0;line-height:1.7}
+.why-list li{margin-bottom:4px}
+</style>
+</head>
+<body data-page="discover" data-solid="1">
+<main>
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Smart Discovery</div>
+    <h1 class="sec-title">Find <em>your</em> watch.</h1>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Tell us about your style, budget, wrist and purpose. We'll recommend the perfect timepiece from the collection.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:20px"><div class="wrap" style="max-width:860px">
+    <div class="disc-progress" id="discProg"></div>
+    <div id="discBox"></div>
+    <div id="discResults" hidden></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=premium-features-20261110b"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await Api.ready;
+  const box = document.getElementById('discBox');
+  const results = document.getElementById('discResults');
+  const prog = document.getElementById('discProg');
+  const STEPS = [
+    { key:'style', q:'How would you describe your style?', opts:[
+      ['classic','Classic & Dress','Timeless elegance for formal occasions'],
+      ['sporty','Sporty & Dynamic','Bold, active, ready for anything'],
+      ['minimal','Minimalist','Understated, clean, modern'],
+      ['statement','Statement','A conversation piece on the wrist']]},
+    { key:'budget', q:'What is your budget?', opts:[
+      ['b1','Under ₹5,00,000','Entry to the maison'],
+      ['b2','₹5 – 10 lakh','The core collection'],
+      ['b3','₹10 – 15 lakh','Haute horlogerie'],
+      ['b4','Above ₹15 lakh','No compromises']]},
+    { key:'wrist', q:'What is your wrist size?', opts:[
+      ['w_small','Under 6.5"','Slender wrist — 36–38mm suits best'],
+      ['w_med','6.5" – 7.5"','Average wrist — 38–41mm ideal'],
+      ['w_large','Above 7.5"','Larger wrist — 41mm+ works well'],
+      ['w_any','Not sure','Show me everything']]},
+    { key:'purpose', q:'What is the primary purpose?', opts:[
+      ['p_daily','Daily wear','Office, everyday elegance'],
+      ['p_formal','Formal occasions','Weddings, galas, black tie'],
+      ['p_sport','Sport & adventure','Active lifestyle'],
+      ['p_gift','A gift','For someone special'],
+      ['p_collect','Collecting','A future heirloom']]},
+  ];
+  let step = 0; const ans = {};
+  const STYLE_MAP = {heritage:'classic',minimalist:'minimal',chronograph:'sporty',royal:'statement',automatic:'sporty',limited:'statement'};
+  const diaOf = p => parseFloat((p.specs.Diameter||'').replace(/[^\d.]/g,'')) || 40;
+
+  function score(p) {
+    let s = 0; const why = [];
+    // style (30)
+    if (STYLE_MAP[p.coll] === ans.style) { s += 30; why.push('Matches your '+ans.style+' style'); }
+    // budget (25)
+    const b = {b1:[0,500000],b2:[500000,1000000],b3:[1000000,1500000],b4:[1500000,1e9]}[ans.budget];
+    if (b && p.price >= b[0] && p.price < b[1]) { s += 25; why.push('Within your budget'); }
+    // wrist (25)
+    const d = diaOf(p);
+    if (ans.wrist==='w_small' && d<=38) { s+=25; why.push(d+'mm case suits a slender wrist'); }
+    else if (ans.wrist==='w_med' && d>=38 && d<=41) { s+=25; why.push(d+'mm case ideal for your wrist'); }
+    else if (ans.wrist==='w_large' && d>=41) { s+=25; why.push(d+'mm case suits a larger wrist'); }
+    else if (ans.wrist==='w_any') { s+=12; }
+    // purpose (20)
+    const pm = {p_daily:['minimalist','automatic','heritage'],p_formal:['royal','heritage','limited'],
+      p_sport:['chronograph','automatic'],p_gift:['heritage','minimalist','limited'],p_collect:['limited','royal']}[ans.purpose];
+    if (pm && pm.includes(p.coll)) { s+=20; why.push('Perfect for '+ans.purpose.replace('p_','')); }
+    return {s, why};
+  }
+
+  function render() {
+    prog.innerHTML = STEPS.map((_,i)=>`<div class="disc-dot${i<=step?' on':''}"></div>`).join('');
+    if (step >= STEPS.length) return showResults();
+    const st = STEPS[step];
+    box.innerHTML = `<div class="disc-step on">
+      <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:8px">${st.q}</h2>
+      <p style="color:var(--muted);font-size:14px">Step ${step+1} of ${STEPS.length}</p>
+      <div class="disc-opts">${st.opts.map(o=>`
+        <button class="disc-opt" data-v="${o[0]}"><b>${o[1]}</b><span>${o[2]}</span></button>`).join('')}
+      </div>
+      <div class="disc-nav">
+        ${step>0?'<button class="btn btn-ghost btn-sm" id="dBack">← Back</button>':'<span></span>'}
+      </div></div>`;
+    box.querySelectorAll('.disc-opt').forEach(b=>b.addEventListener('click',()=>{
+      ans[st.key]=b.dataset.v; step++; render();
+    }));
+    const back = document.getElementById('dBack');
+    if (back) back.addEventListener('click',()=>{ step--; render(); });
+  }
+
+  function showResults() {
+    box.hidden = true; prog.style.display = 'none'; results.hidden = false;
+    const ranked = allProducts().map(p=>({p, ...score(p)})).sort((a,b)=>b.s-a.s).slice(0,3);
+    results.innerHTML = `
+      <h2 style="font-family:var(--serif);font-size:32px;margin-bottom:8px;text-align:center">Your matches</h2>
+      <p style="color:var(--muted);text-align:center;margin-bottom:36px">Based on your style, budget, wrist size and purpose.</p>
+      <div class="p-grid">${ranked.map((r,i)=>{
+        const pct = Math.min(98, 62 + Math.round(r.s*0.35));
+        return `<article class="p-card">
+          <div class="p-media" data-goto="product.html?id=${r.p.id}">
+            <img src="${r.p.img}" alt="${r.p.name}" loading="lazy">
+            <span class="p-badge flag">${i===0?'Top Match':'Match '+(i+1)}</span>
+          </div>
+          <div class="p-info">
+            <div class="coll">${r.p.name}</div>
+            <div class="match-bar"><i style="width:${pct}%"></i></div>
+            <div style="font-size:12px;color:var(--gold-2)">${pct}% match</div>
+            <ul class="why-list">${r.why.map(w=>`<li>✓ ${w}</li>`).join('')}</ul>
+            <div class="p-price">${inr(r.p.price)}</div>
+            <a class="btn btn-gold btn-sm btn-block" href="product.html?id=${r.p.id}" style="margin-top:12px">View Watch</a>
+          </div></article>`;
+      }).join('')}</div>
+      <div style="text-align:center;margin-top:32px">
+        <button class="link-u" id="dRetry">↺ Start over</button>
+        <a class="link-u" href="watches.html" style="margin-left:24px">Browse all watches →</a>
+      </div>`;
+    UI.bindCardEvents(results);
+    document.getElementById('dRetry').addEventListener('click',()=>{
+      step=0; Object.keys(ans).forEach(k=>delete ans[k]);
+      results.hidden=true; box.hidden=false; prog.style.display='flex'; render();
+    });
+  }
+  render();
+});
+</script>
+</body>
+</html>

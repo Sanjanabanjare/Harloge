@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Watches | HORLOGE — Beyond Time</title>
+<meta name="description" content="Browse every HORLOGE timepiece. Filter by collection, price, material, strap and movement.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+</head>
+<body data-page="watches" data-solid="1">
+<main>
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">The Catalogue</div>
+    <h1 class="sec-title">Every timepiece. <em>No compromises.</em></h1>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Twelve references across six collections. Each one assembled by hand in Geneva.</p>
+  </div></section>
+
+  <div class="loc-bar"><div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
+    <span aria-hidden="true">📍</span>
+    <button id="locCheck" class="link-u" style="font-size:14px">Check availability by location</button>
+    <span aria-hidden="true">→</span>
+    <span id="locResult" style="font-size:13px;color:var(--muted)"></span>
+  </div></div>
+
+  <section class="section" style="padding-top:30px"><div class="wrap">
+    <div class="toolbar">
+      <div class="chip-filters" id="collChips" role="group" aria-label="Filter by collection"></div>
+      <div class="tool-right">
+        <button class="btn btn-ghost btn-sm" id="filterBtn" aria-label="Open filters">Filters <span id="filterCount" class="fcount" hidden></span></button>
+        <input class="search-inline" id="catSearch" type="search" placeholder="Search watches…" aria-label="Search watches">
+        <select class="select-dark" id="sortSel" aria-label="Sort watches">
+          <option value="featured">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="newest">Newest first</option><option value="best">Best selling</option><option value="rated">Highest rated</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button id="viewGrid" class="active" aria-label="Grid view">▦</button>
+          <button id="viewEdit" aria-label="Editorial view">▤</button>
+        </div>
+      </div>
+    </div>
+    <div class="filter-drawer" id="filterDrawer" aria-hidden="true">
+      <div class="fd-head"><b>Filters</b><button id="filterClose" aria-label="Close filters">×</button></div>
+      <div class="fd-body" id="fdSlots">
+        <div class="fd-slot" data-slot="material"><span class="fd-label">Case material</span>
+          <select class="select-dark" id="fMaterial" aria-label="Filter by case material">
+            <option value="">All materials</option><option>Gold</option><option>Steel</option><option>Bronze</option><option>Titanium</option><option>Platinum</option><option>DLC</option>
+          </select></div>
+        <div class="fd-slot" data-slot="movement"><span class="fd-label">Movement</span>
+          <select class="select-dark" id="fMovement" aria-label="Filter by movement">
+            <option value="">All movements</option><option>Automatic</option><option>Manual</option><option>Chronograph</option>
+          </select></div>
+        <div class="fd-slot" data-slot="price"><span class="fd-label">Max price</span>
+          <input type="range" id="fPriceMax" min="100000" max="2500000" step="50000" value="2500000" aria-label="Maximum price" style="width:100%;accent-color:var(--gold-2)">
+          <div style="font-size:12px;color:var(--gold-2);margin-top:6px">Up to <b id="fPriceMaxLbl">₹25,00,000</b></div></div>
+        <div class="fd-slot" data-slot="brand"><span class="fd-label">Brand</span>
+          <select class="select-dark" id="fBrand" aria-label="Filter by brand"><option value="">All brands</option></select></div>
+        <div class="fd-slot" data-slot="type"><span class="fd-label">Watch type</span>
+          <select class="select-dark" id="fType" aria-label="Filter by watch type"><option value="">All types</option><option>Analog</option><option>Digital</option><option>Smartwatch</option><option>Chronograph</option></select></div>
+        <div class="fd-slot" data-slot="color"><span class="fd-label">Dial color</span>
+          <select class="select-dark" id="fColor" aria-label="Filter by dial color"><option value="">All colors</option></select></div>
+        <div class="fd-slot" data-slot="collection"><span class="fd-label">Collection</span></div>
+      </div>
+      <div class="fd-foot"><button class="btn btn-gold btn-sm btn-block" id="filterApply">Show results</button></div>
+    </div>
+    <div class="fd-scrim" id="filterScrim"></div>
+    <div class="func-panel" id="funcPanel">
+      <div class="func-head"><span aria-hidden="true">⧩</span> Filter By Function</div>
+      <div class="func-pills" id="funcPills" role="group" aria-label="Filter by watch function">
+        <button class="func-pill" data-func="automatic">Automatic</button>
+        <button class="func-pill" data-func="manual">Manual Winding</button>
+        <button class="func-pill" data-func="chronograph">Chronograph</button>
+        <button class="func-pill" data-func="moonphase">Moonphase</button>
+        <button class="func-pill" data-func="repeater">Minute Repeater</button>
+      </div>
+      <button class="btn btn-gold btn-sm" id="funcApply">Apply</button>
+      <button class="btn btn-ghost btn-sm" id="funcClear" hidden>Clear</button>
+    </div>
+    <div class="delivery-toggle" role="group" aria-label="Delivery speed">
+      <button class="del-opt on" data-del="standard"><span aria-hidden="true">🚚</span> Standard Delivery</button>
+      <button class="del-opt" data-del="express"><span aria-hidden="true">⚡</span> Express Delivery</button>
+    </div>
+    <div id="activeChips" class="active-chips" aria-live="polite"></div>
+    <p id="catCount" style="color:var(--faint);font-size:12px;letter-spacing:.1em;margin-bottom:22px"></p>
+    <div class="p-grid" id="catGrid"></div>
+    <div class="load-more"><button class="btn btn-ghost" id="loadMore" hidden>Load More <span class="arr">↓</span></button></div>
+  </div></section>
+
+  <section class="newsletter reveal"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Private previews</div>
+    <h2 class="sec-title">Limited pieces sell <em>before they launch.</em></h2>
+    <form class="news-form" novalidate><input type="email" placeholder="Your email address" aria-label="Email address"><button type="submit">Join →</button></form>
+    <div class="form-msg" aria-live="polite"></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=premium-features-20261110b"></script>
+</body>
+</html>

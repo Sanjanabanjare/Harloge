@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HORLOGE — 3D configurator</title>
+<style>
+  html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 40%,#1a1812,#0b0b0d 70%);color:#d8d2c4;font:14px Georgia,serif}
+  #panel{position:fixed;top:0;left:0;bottom:0;width:236px;box-sizing:border-box;padding:16px 14px;overflow:auto;background:rgba(10,10,12,.72);backdrop-filter:blur(8px);border-right:1px solid #2a2417}
+  #panel h1{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#c9a86a;margin:0 0 14px;font-weight:600}
+  .grp{margin:0 0 16px}.grp b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d8570;margin-bottom:7px;font-weight:600}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  button,select{font:600 10px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#d8d2c4;background:#16140f;border:1px solid #5b4f33;padding:8px 10px;cursor:pointer}
+  button:hover,button.on{background:#c9a86a;color:#141310}
+  select{width:100%}
+  .sw{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #3a3322}.sw.on{border-color:#c9a86a;box-shadow:0 0 0 2px #0b0b0d inset}
+  #stage{position:fixed;top:0;left:236px;right:0;bottom:62px}
+  canvas{display:block;width:100%;height:100%}
+  #bar{position:fixed;left:236px;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:rgba(10,10,12,.7);backdrop-filter:blur(8px)}
+  #note{position:fixed;top:12px;left:236px;right:0;text-align:center;color:#8d8570;font-size:12px;letter-spacing:.08em;pointer-events:none}
+  @media(max-width:760px){#panel{position:static;width:auto;border:0}#stage{position:relative;left:0;height:60vh}#bar,#note{left:0}}
+</style></head><body>
+<aside id="panel">
+  <h1>Configurator</h1>
+  <div class="grp"><b>Watch</b><select id="model" aria-label="Watch">
+    <option value="rose">Royale Souveraine · moon</option><option value="heritage">Héritage 1947</option>
+    <option value="chrono">Chrono Corsa · chronograph</option><option value="diver">Abyss Diver</option><option value="classic">Classique</option></select></div>
+  <div class="grp"><b>Case finish</b><div class="opts" id="g-f">
+    <button class="sw" data-v="steel" style="background:#d7d9de" title="Brushed steel"></button><button class="sw" data-v="rose" style="background:#e3a587" title="Rose gold"></button>
+    <button class="sw" data-v="gold" style="background:#dcb86a" title="Yellow gold"></button><button class="sw" data-v="titanium" style="background:#9aa0a8" title="Titanium"></button>
+    <button class="sw" data-v="black" style="background:#1a1a1c" title="Black DLC"></button></div></div>
+  <div class="grp"><b>Dial</b><div class="opts" id="g-d">
+    <button class="sw" data-v="black" style="background:#0a0a0c" title="Deep black"></button><button class="sw" data-v="champagne" style="background:#d9c28f" title="Champagne"></button>
+    <button class="sw" data-v="blue" style="background:#14304a" title="Midnight blue"></button><button class="sw" data-v="ivory" style="background:#ece2cc" title="Ivory"></button>
+    <button class="sw" data-v="green" style="background:#1e3a2a" title="Forest green"></button></div></div>
+  <div class="grp"><b>Strap</b><div class="opts" id="g-s"><button data-v="bracelet">Link bracelet</button><button data-v="leather">Leather</button></div></div>
+  <div class="grp" id="g-l-wrap" hidden><b>Leather</b><div class="opts" id="g-l">
+    <button class="sw" data-v="brown" style="background:#3a2a1c" title="Brown"></button><button class="sw" data-v="black" style="background:#17171a" title="Black"></button>
+    <button class="sw" data-v="tan" style="background:#8a5a34" title="Tan"></button><button class="sw" data-v="navy" style="background:#1d2a44" title="Navy"></button></div></div>
+  <div class="grp"><b>Share</b><div class="opts"><button id="copy">Copy link</button></div></div>
+</aside>
+<div id="note">Loading…</div>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="bar">
+  <button data-view="front">Front</button><button data-view="back">Caseback</button><button data-view="side">Profile</button>
+  <button data-view="wrist">On wrist</button><button data-view="exploded">Exploded</button>
+  <button id="settime">Set time</button><button id="night">Night view</button><button id="light">Light: Studio</button>
+  <button id="chronoGo" hidden>Start chrono</button><button id="chronoRs" hidden>Reset</button><button id="snap">Save image</button>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+  import {Watch3D} from './assets/js/watch3d.js';
+  const MODELS = {
+    rose:    { name:'Royale Souveraine', cfg:{ case:0xe3a587, strap:0xe3a587, dial:0x0a0a0c, hands:'gold', moon:true, bracelet:true } },
+    heritage:{ name:'Heritage 1947',     cfg:{ case:0xd7d9de, strap:0xd7d9de, dial:0xd9c28f, hands:'steel', bracelet:true } },
+    chrono:  { name:'Chrono Corsa',      cfg:{ case:0xd7d9de, strap:0xd7d9de, dial:0x0a0a0c, hands:'steel', chrono:true, bracelet:true } },
+    diver:   { name:'Abyss Diver',       cfg:{ case:0x9aa0a8, strap:0x9aa0a8, dial:0x14304a, hands:'steel', diver:true, bracelet:true } },
+    classic: { name:'Classique',         cfg:{ case:0xc9a86a, dial:0xefe6d2, strap:0x3a2a1c, hands:'gold' } },
+  };
+  const $ = s => document.querySelector(s), note = $('#note');
+  /* state lives in the URL hash so any configuration can be shared */
+  const S = { m:'rose', f:'', d:'', s:'', lt:'', l:'studio', n:'' };
+  new URLSearchParams(location.hash.slice(1)).forEach((v,k) => { if(k in S) S[k] = v; });
+  if(!MODELS[S.m]) S.m = 'rose';
+  const save = () => { const p = new URLSearchParams(); Object.entries(S).forEach(([k,v]) => v && p.set(k, v)); history.replaceState(null, '', '#' + p); };
+  const mark = (grp, v) => document.querySelectorAll('#'+grp+' button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  let api = null, canvas = $('#c'), booting = false;
+
+  const opts = () => ({ finish:S.f || undefined, dial:S.d || undefined, strapType:S.s || undefined, leather:S.lt || undefined });
+  const syncUI = () => {
+    mark('g-f', S.f); mark('g-d', S.d); mark('g-s', S.s); mark('g-l', S.lt);
+    $('#g-l-wrap').hidden = !(S.s === 'leather' || (!S.s && !MODELS[S.m].cfg.bracelet));
+    $('#model').value = S.m;
+  };
+  async function load(){
+    const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh); canvas = fresh;   // new WebGL context per model
+    note.textContent = 'Building ' + MODELS[S.m].name + '…';
+    api = await Watch3D.viewer(canvas, MODELS[S.m], { onFallback(){ note.textContent = 'WebGL is unavailable in this browser.'; } });
+    if(!api) return;
+    if(S.f || S.d || S.s || S.lt) api.configure(opts());
+    api.setLighting(S.l); $('#light').textContent = 'Light: ' + S.l[0].toUpperCase() + S.l.slice(1);
+    api.setNight(S.n === '1'); $('#night').classList.toggle('on', S.n === '1');
+    $('#settime').classList.remove('on');
+    const hasC = api.chrono.available; $('#chronoGo').hidden = $('#chronoRs').hidden = !hasC; $('#chronoGo').textContent = 'Start chrono';
+    note.textContent = 'Drag to rotate · scroll to zoom'; syncUI();
+  }
+  const pick = (grp, key) => $('#'+grp).addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b || !api) return;
+    S[key] = b.dataset.v; if(key === 's' && S.s === 'leather' && !S.lt) S.lt = 'brown';
+    api.configure(opts()); save(); syncUI();
+    $('#chronoGo').textContent = 'Start chrono';
+  });
+  pick('g-f', 'f'); pick('g-d', 'd'); pick('g-s', 's'); pick('g-l', 'lt');
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => api && api.goView(b.dataset.view));
+  $('#settime').onclick = e => { if(!api) return; const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on); api.setTimeMode(on);
+    note.textContent = on ? 'Crown pulled — drag left/right on the watch to set the time (seconds hand stops)' : 'Drag to rotate · scroll to zoom'; };
+  $('#night').onclick = e => { if(!api) return; const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on); api.setNight(on); S.n = on ? '1' : ''; save(); };
+  $('#light').onclick = e => { if(!api) return; S.l = api.cycleLighting(); e.target.textContent = 'Light: ' + S.l[0].toUpperCase() + S.l.slice(1); save(); };
+  $('#snap').onclick = () => api && api.snapshot();
+  $('#chronoGo').onclick = e => { if(!api) return; const s = api.chrono.toggle(); e.target.textContent = s === 1 ? 'Stop chrono' : 'Resume chrono'; };
+  $('#chronoRs').onclick = () => { if(!api) return; api.chrono.reset(); if(api.chrono.state() === 0) $('#chronoGo').textContent = 'Start chrono'; };
+  $('#model').onchange = e => { S.m = e.target.value; S.f = S.d = S.s = S.lt = ''; save(); load(); };
+  $('#copy').onclick = async e => { save(); try{ await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link copied ✓'; }catch(_){ e.target.textContent = 'Copy from address bar'; }
+    setTimeout(() => e.target.textContent = 'Copy link', 1800); };
+  syncUI(); load();
+</script>
+</body></html>

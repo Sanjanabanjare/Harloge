@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice | HORLOGE — Beyond Time</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c9a86a;--ink:#1a1a1a;--mut:#666}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Manrope,sans-serif;color:var(--ink);background:#fff;padding:40px 20px}
+  .inv{max-width:720px;margin:0 auto}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:.28em}
+  .brand small{display:block;font-family:Manrope;font-size:10px;letter-spacing:.3em;color:var(--mut);margin-top:4px}
+  .meta{text-align:right;font-size:12px;color:var(--mut);line-height:1.7}
+  .meta b{color:var(--ink)}
+  h2{font-family:'Cormorant Garamond',serif;font-size:22px;margin:26px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:10px 8px;border-bottom:1px solid #ddd;color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  td{padding:12px 8px;border-bottom:1px solid #f0f0f0}
+  .r{text-align:right}
+  .tot{margin-top:18px;margin-left:auto;max-width:280px;font-size:13px}
+  .tot .row{display:flex;justify-content:space-between;padding:6px 0}
+  .tot .grand{border-top:2px solid var(--gold);margin-top:8px;padding-top:12px;font-size:16px;font-weight:700}
+  .foot{margin-top:40px;font-size:11px;color:var(--mut);line-height:1.7;border-top:1px solid #eee;padding-top:16px}
+  .noprint{text-align:center;margin-bottom:30px}
+  .noprint button{background:var(--gold);color:#fff;border:0;padding:12px 34px;font-size:13px;letter-spacing:.1em;cursor:pointer;border-radius:3px}
+  @media print{ .noprint{display:none} body{padding:0} }
+</style>
+</head>
+<body>
+<div class="noprint"><button onclick="window.print()">Print / Save as PDF</button></div>
+<div class="inv" id="invBox"><p>Loading…</p></div>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script>
+(async()=>{
+  const id=new URLSearchParams(location.search).get('id');
+  const box=document.getElementById('invBox');
+  let o=null;
+  try{
+    if(typeof Api!=='undefined'){ await Api.ready; }
+    if(Api.on){ const me=await Api.get('/auth/me').catch(()=>null); if(!me||!me.user){ box.innerHTML='<p>Please sign in to view this invoice.</p>'; return; } }
+  }catch(e){}
+  o=(Store.orders||[]).find(x=>x.id===id);
+  if(!o&&Api.on){ try{ const j=await Api.get('/account/orders'); o=(j.orders||[]).find(x=>x.id===id); }catch(e){} }
+  if(!o){ box.innerHTML='<p>Invoice not found.</p>'; return; }
+  const d=new Date(o.date||o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  box.innerHTML=`
+    <div class="head"><div class="brand">HORLOGE<small>GENÈVE · EST. 1962</small></div>
+      <div class="meta"><b>INVOICE</b><br>${esc(o.id)}<br>${d}<br>Status: ${esc(o.status)}</div></div>
+    <h2>Bill to</h2>
+    <p style="font-size:13px;line-height:1.7">${esc(o.name)}<br>${esc(o.address||'')}<br>${esc(o.email)} · ${esc(o.phone||'')}</p>
+    <h2>Items</h2>
+    <table><thead><tr><th>Timepiece</th><th>Variant</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>
+    ${o.items.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.variant||'—')}</td><td class="r">${i.qty}</td><td class="r">₹${i.price.toLocaleString('en-IN')}</td><td class="r">₹${(i.price*i.qty).toLocaleString('en-IN')}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="tot">
+      <div class="row"><span>Subtotal</span><span>₹${o.sub.toLocaleString('en-IN')}</span></div>
+      ${o.disc?`<div class="row"><span>Discount${o.coupon?' ('+esc(o.coupon)+')':''}</span><span>− ₹${o.disc.toLocaleString('en-IN')}</span></div>`:''}
+      <div class="row"><span>Shipping</span><span>${o.ship?'₹'+o.ship.toLocaleString('en-IN'):'Complimentary'}</span></div>
+      ${o.tax?`<div class="row"><span>Taxes</span><span>₹${o.tax.toLocaleString('en-IN')}</span></div>`:''}
+      ${o.gift?`<div class="row"><span>Gift wrapping</span><span>₹${o.gift.toLocaleString('en-IN')}</span></div>`:''}
+      <div class="row grand"><span>Total</span><span>₹${o.grand.toLocaleString('en-IN')}</span></div>
+    </div>
+    <div class="foot">HORLOGE Genève · 5-year international warranty included · 14-day returns.<br>This is a computer-generated invoice and needs no signature.</div>`;
+})();
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Craft | HORLOGE — Beyond Time</title>
+<meta name="description" content="Inside the HORLOGE atelier: movement assembly, regulation, dial making, case polishing and 1,000 hours of testing. Interactive exploded view.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+</head>
+<body data-page="craft" data-solid="1">
+<main>
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">The Atelier</div>
+    <h1 class="sec-title">How a HORLOGE <em>is made.</em></h1>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Six disciplines, one watchmaker per calibre, zero shortcuts.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:30px"><div class="wrap">
+    <div class="center reveal" style="margin-bottom:10px">
+      <div class="eyebrow">Interactive</div>
+      <h2 class="sec-title" style="font-size:42px">Exploded <em>view.</em></h2>
+      <p class="sec-sub" style="margin-left:auto;margin-right:auto">Drag the slider to separate all 214 components into their six assemblies. Tap a numbered point to inspect it.</p>
+    </div>
+    <div class="explode-wrap reveal">
+      <canvas id="explodeCanvas" aria-label="Interactive exploded watch view"></canvas>
+      <div id="hotspots"></div>
+      <div class="explode-ctl">
+        <span class="lbl">Assembled</span>
+        <input type="range" id="explodeRange" min="0" max="1" step="0.01" value="0" aria-label="Explode watch">
+        <span class="lbl">Exploded</span>
+        <div style="flex-basis:100%;display:flex;gap:22px;flex-wrap:wrap;align-items:baseline">
+          <span id="explodeName">Drag the slider</span>
+          <span id="explodeDesc">Select a numbered component to read its story.</span>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section" style="padding-top:40px"><div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">The Six Disciplines</div>
+      <h2 class="sec-title">From bar stock <em>to heirloom.</em></h2>
+    </div>
+    <div class="craft-steps" id="craftSteps"></div>
+  </div></section>
+
+  <section class="quote-band reveal">
+    <div class="qm">“</div>
+    <blockquote>A machine can be accurate.<br>Only a hand can be <em>careful.</em></blockquote>
+    <div class="quote-by">— Atelier saying</div>
+  </section>
+
+  <section class="section"><div class="wrap" style="text-align:center">
+    <h2 class="sec-title reveal" style="font-size:38px">See the result <em>on your wrist.</em></h2>
+    <div class="reveal" style="margin-top:28px"><a class="btn btn-gold" href="watches.html">Explore the Collection <span class="arr">→</span></a></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=premium-features-20261110b"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+  import {Watch3D} from './assets/js/watch3d.js?v=luxe-20261205';
+  window.__initExploded = (canvas, rangeEl, spots) => Watch3D.exploded(canvas, { rangeEl,
+    hotspots: spots,
+    onFallback(){ const w=canvas.parentElement; const p=document.createElement('p'); p.style.cssText='padding:60px 30px;text-align:center;color:var(--muted)'; p.textContent='Interactive 3D exploded view needs WebGL — the six assemblies are described below.'; w.prepend(p); }
+  });
+</script>
+</body>
+</html>

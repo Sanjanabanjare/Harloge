@@ -1,0 +1,25 @@
+# Dependencies
+server/node_modules/
+
+# Runtime data — never commit the live database, uploads, or secrets
+server/data/
+server/.env
+server/.env.*
+!server/.env.example
+.env
+.env.*
+!.env.example
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# Backups
+server/data/backups/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Test artifacts remain under the operating system's temporary directory.

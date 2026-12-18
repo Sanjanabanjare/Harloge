@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>frame render (temp)</title>
+<style>html,body{margin:0;background:#0c0c0e}canvas{display:block;width:1280px;height:800px}</style>
+</head><body>
+<canvas id="c" width="1280" height="800"></canvas>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+  /* Renders the SAME shot as the live scroll stage (Watch3D.explodeScroll):
+     same model (Watch3D.FILM_CFG), same camera/pose (Watch3D.scrollPose),
+     same easing (Watch3D.scrollEase), same lights. Keep it that way. */
+  import {Watch3D} from '/assets/js/watch3d.js';
+  const { THREE, RoomEnvironment } = await Watch3D._three();
+  const canvas = document.getElementById('c');
+  const { renderer, scene, camera } = Watch3D._scene(THREE, RoomEnvironment, canvas);
+  camera.fov = 30;
+  Watch3D._size(renderer, camera, canvas);
+  const spot = new THREE.SpotLight(0xffe2b0, 22, 50, 0.6, 0.55, 1.6);
+  spot.position.set(5, 12, 6); scene.add(spot);
+  const watch = Watch3D.buildWatch(THREE, Watch3D.FILM_CFG);
+  scene.add(watch.group);
+  window.__renderFrame = (p) => {
+    Watch3D.scrollPose(THREE, watch, camera, Watch3D.scrollEase(p), camera.aspect);
+    watch.setClockOffset(p * 2400);           // minute hand travels 40 min across the scroll
+    watch.update(1 / 30);
+    renderer.render(scene, camera);
+    return canvas.toDataURL('image/jpeg', 0.9);
+  };
+  window.__ready = true;
+</script>
+</body></html>

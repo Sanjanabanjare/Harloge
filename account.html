@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | HORLOGE — Beyond Time</title>
+<meta name="description" content="HORLOGE account: orders, addresses, wishlist and settings.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+</head>
+<body data-page="account" data-solid="1">
+<main><div class="wrap">
+  <section class="page-hero" style="padding-bottom:20px"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Client Space</div>
+    <h1 class="sec-title" id="acctTitle">My <em>Account.</em></h1>
+  </div></section>
+  <section class="section" style="padding-top:20px"><div class="wrap" style="padding:0">
+    <div id="authGate">
+      <div class="auth-card">
+        <div class="auth-tabs"><button id="tabLogin" class="active">Sign In</button><button id="tabReg">Register</button></div>
+        <form id="loginForm" novalidate>
+          <h2>Welcome back.</h2><p class="sub">Sign in to track orders and manage your collection.</p>
+          <div class="field"><label for="liEmail">Email</label><input id="liEmail" type="email" data-req="email" autocomplete="email"><div class="err-msg">Enter a valid email.</div></div>
+          <div class="field"><label for="liPw">Password</label><input id="liPw" type="password" data-req="min6" autocomplete="current-password"><div class="err-msg">Minimum 6 characters.</div></div>
+          <div class="form-msg" id="loginMsg" aria-live="polite"></div>
+          <button class="btn btn-gold btn-block" type="submit">Sign In <span class="arr">→</span></button>
+          <div class="auth-alt"><a href="#" id="forgotLink">Forgot your password?</a></div>
+        </form>
+        <form id="regForm" novalidate hidden>
+          <h2>Join the maison.</h2><p class="sub">Create an account for faster checkout and order tracking.</p>
+          <div class="field"><label for="rgName">Full name</label><input id="rgName" data-req="text" autocomplete="name"><div class="err-msg">Please enter your name.</div></div>
+          <div class="field"><label for="rgEmail">Email</label><input id="rgEmail" type="email" data-req="email" autocomplete="email"><div class="err-msg">Enter a valid email.</div></div>
+          <div class="field"><label for="rgPw">Password</label><input id="rgPw" type="password" data-req="min8" autocomplete="new-password"><div class="err-msg">Minimum 8 characters.</div></div>
+          <div class="form-msg" id="regMsg" aria-live="polite"></div>
+          <button class="btn btn-gold btn-block" type="submit">Create Account <span class="arr">→</span></button>
+        </form>
+        <form id="forgotForm" novalidate hidden>
+          <h2>Reset password.</h2><p class="sub">Enter your account email and we'll send you a reset link.</p>
+          <div class="field"><label for="fgEmail">Email</label><input id="fgEmail" type="email" data-req="email"><div class="err-msg">Enter a valid email.</div></div>
+          <div class="form-msg" id="fgMsg" aria-live="polite"></div>
+          <button class="btn btn-gold btn-block" type="submit">Send Reset Link</button>
+          <div class="auth-alt"><a href="#" id="backLogin">← Back to sign in</a></div>
+        </form>
+        <form id="resetForm" novalidate hidden>
+          <h2>Choose a new password.</h2><p class="sub">Enter a new password for your account.</p>
+          <div class="field"><label for="rsPw">New password</label><input id="rsPw" type="password" data-req="min8" autocomplete="new-password"><div class="err-msg">Minimum 8 characters.</div></div>
+          <div class="form-msg" id="rsMsg" aria-live="polite"></div>
+          <button class="btn btn-gold btn-block" type="submit">Set New Password</button>
+        </form>
+      </div>
+    </div>
+    <div id="acctDash" hidden>
+      <div class="acct-layout">
+        <nav class="acct-nav" aria-label="Account">
+          <button data-ap="orders" class="active">Order History</button>
+          <button data-ap="profile">Profile</button>
+          <button data-ap="addresses">Addresses</button>
+          <button data-ap="wishlist">Wishlist</button>
+          <button data-ap="notif">Notifications</button>
+          <button data-ap="settings">Settings</button>
+          <button id="logoutBtn">Sign Out</button>
+        </nav>
+        <div>
+          <div class="acct-panel active" id="ap-orders"><h3>Order History</h3><div id="acctOrders"></div><div id="acctReturns"></div></div>
+          <div class="acct-panel" id="ap-notif"><h3>Notifications</h3><div id="acctNotif"></div></div>
+          <div class="acct-panel" id="ap-profile"><h3>Profile</h3><div id="acctProfile"></div></div>
+          <div class="acct-panel" id="ap-addresses"><h3>Saved Addresses</h3><div id="acctAddr"></div></div>
+          <div class="acct-panel" id="ap-wishlist"><h3>Wishlist</h3><div class="p-grid" id="acctWish" style="grid-template-columns:repeat(3,1fr)"></div></div>
+          <div class="acct-panel" id="ap-settings"><h3>Settings</h3><div id="acctSettings"></div></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div></main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script src="assets/js/pages.js?v=premium-features-20261110b"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrist Size & Fit Guide | HORLOGE — Beyond Time</title>
+<meta name="description" content="See how 36mm, 40mm and 44mm cases look on your wrist. Interactive size guide for the perfect fit.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/main.css?v=20261113-zip-merge2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%23c9a86a' stroke-width='2'/><path d='M16 9v7l5 3' stroke='%23c9a86a' stroke-width='2' fill='none'/></svg>">
+<style>
+.wrist-sim{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.wrist-sim{grid-template-columns:1fr}}
+.wrist-svg-wrap{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:16px;padding:32px;text-align:center}
+.wrist-ctrl{margin-bottom:24px}
+.wrist-ctrl label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.wrist-ctrl input[type=range]{width:100%;accent-color:var(--gold-2)}
+.wrist-val{font-family:var(--serif);font-size:28px;color:var(--gold-2)}
+.size-pills{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.size-pill{padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--muted);cursor:pointer;font-size:13px;transition:all .2s}
+.size-pill.on{background:var(--gold-2);border-color:var(--gold-2);color:#0a0a0c;font-weight:600}
+.fit-verdict{background:rgba(201,168,106,.06);border:1px solid var(--line);border-radius:12px;
+  padding:20px 24px;margin-top:24px;font-size:14px;line-height:1.7;color:var(--muted)}
+.fit-verdict b{color:var(--ivory)}
+.rec-grid{display:grid;gap:14px;margin-top:20px}
+.rec-card{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;
+  padding:14px;text-decoration:none;color:var(--ivory);transition:border-color .2s}
+.rec-card:hover{border-color:var(--gold-2)}
+.rec-card img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+</style>
+</head>
+<body data-page="wrist-guide" data-solid="1">
+<main>
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Fit Assistant</div>
+    <h1 class="sec-title">Will it <em>fit your wrist?</em></h1>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Move the slider to your wrist size, pick a case diameter, and see how it sits — then shop watches that fit.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:20px"><div class="wrap">
+    <div class="wrist-sim">
+      <div class="wrist-svg-wrap">
+        <svg id="wristSvg" viewBox="0 0 300 220" width="100%" style="max-width:420px" role="img" aria-label="Wrist size visualization">
+          <!-- wrist -->
+          <ellipse id="wWrist" cx="150" cy="110" rx="90" ry="70" fill="none" stroke="#c9a86a" stroke-width="3" opacity=".5"/>
+          <!-- watch case -->
+          <g id="wWatch">
+            <circle id="wCase" cx="150" cy="110" r="40" fill="#1a1a1e" stroke="#c9a86a" stroke-width="2"/>
+            <circle cx="150" cy="110" r="32" fill="none" stroke="#c9a86a" stroke-width="1" opacity=".6"/>
+            <line x1="150" y1="110" x2="150" y2="88" stroke="#c9a86a" stroke-width="2"/>
+            <line x1="150" y1="110" x2="165" y2="118" stroke="#c9a86a" stroke-width="2"/>
+            <!-- lugs -->
+            <rect x="138" y="62" width="8" height="14" fill="#c9a86a" opacity=".7"/>
+            <rect x="154" y="62" width="8" height="14" fill="#c9a86a" opacity=".7"/>
+            <rect x="138" y="144" width="8" height="14" fill="#c9a86a" opacity=".7"/>
+            <rect x="154" y="144" width="8" height="14" fill="#c9a86a" opacity=".7"/>
+          </g>
+          <text id="wLabel" x="150" y="205" text-anchor="middle" fill="#8a8a8a" font-size="12">40mm on 7.0" wrist</text>
+        </svg>
+      </div>
+      <div>
+        <div class="wrist-ctrl">
+          <label for="wristRange">Your wrist size</label>
+          <input type="range" id="wristRange" min="5.5" max="8.5" step="0.25" value="7" aria-label="Wrist size in inches">
+          <div class="wrist-val"><span id="wristVal">7.0</span>"</div>
+        </div>
+        <div class="wrist-ctrl">
+          <label>Case diameter</label>
+          <div class="size-pills" id="sizePills">
+            <button class="size-pill" data-mm="36">36 mm</button>
+            <button class="size-pill on" data-mm="40">40 mm</button>
+            <button class="size-pill" data-mm="44">44 mm</button>
+          </div>
+        </div>
+        <div class="fit-verdict" id="fitVerdict"></div>
+        <h3 style="font-family:var(--serif);font-size:22px;margin:28px 0 8px">Watches that fit you</h3>
+        <div class="rec-grid" id="fitRecs"></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/data.js?v=zip-merge-20261110"></script>
+<script src="assets/js/assistant.js?v=merge-20261110c"></script>
+<script src="assets/js/core.js?v=20261110-header-fix"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const wristRange = document.getElementById('wristRange');
+  const wristVal = document.getElementById('wristVal');
+  const wWrist = document.getElementById('wWrist');
+  const wCase = document.getElementById('wCase');
+  const wLabel = document.getElementById('wLabel');
+  const verdict = document.getElementById('fitVerdict');
+  const recs = document.getElementById('fitRecs');
+  let mm = 40;
+
+  function update() {
+    const wrist = parseFloat(wristRange.value);
+    wristVal.textContent = wrist.toFixed(1);
+    // scale wrist ellipse with size, case circle with mm (40mm = 40px baseline)
+    const wristRx = 70 + (wrist - 5.5) * 14;
+    wWrist.setAttribute('rx', wristRx);
+    wCase.setAttribute('r', mm);
+    wLabel.textContent = `${mm}mm on ${wrist.toFixed(1)}" wrist`;
+    // verdict
+    const ratio = mm / (wrist * 25.4); // case vs wrist width approx
+    let v;
+    if (mm <= 38 && wrist < 6.75) v = `<b>Excellent fit.</b> A ${mm}mm case sits elegantly on a ${wrist.toFixed(1)}" wrist — classic dress-watch proportions.`;
+    else if (mm >= 42 && wrist < 6.75) v = `<b>Oversized look.</b> ${mm}mm will wear large on a ${wrist.toFixed(1)}" wrist — bold if that's your style, but try 38–40mm for balance.`;
+    else if (mm <= 38 && wrist >= 7.5) v = `<b>Understated.</b> ${mm}mm will look refined but small on a ${wrist.toFixed(1)}" wrist — consider 40mm+ for more presence.`;
+    else v = `<b>Great fit.</b> ${mm}mm is well-proportioned for a ${wrist.toFixed(1)}" wrist — the sweet spot for most wearers.`;
+    verdict.innerHTML = v;
+    // recommendations: products within ±2mm
+    const list = allProducts().filter(p => {
+      const d = parseFloat((p.specs.Diameter||'').replace(/[^\d.]/g,'')) || 40;
+      return Math.abs(d - mm) <= 2.5;
+    }).slice(0,3);
+    recs.innerHTML = list.map(p=>`
+      <a class="rec-card" href="product.html?id=${p.id}">
+        <img src="${p.img}" alt="" loading="lazy">
+        <div><b>${p.name}</b><br><span style="color:var(--muted);font-size:13px">${p.specs.Diameter} · ${inr(p.price)}</span></div>
+      </a>`).join('') || '<p style="color:var(--muted)">No exact matches — browse the full collection.</p>';
+  }
+  wristRange.addEventListener('input', update);
+  document.querySelectorAll('.size-pill').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.size-pill').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); mm = parseInt(b.dataset.mm); update();
+  }));
+  update();
+});
+</script>
+</body>
+</html>

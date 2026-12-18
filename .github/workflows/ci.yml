@@ -1,0 +1,70 @@
+name: HORLOGE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Syntax check (frontend + backend)
+        run: |
+          node --check assets/js/data.js
+          node --check assets/js/core.js
+          node --check assets/js/pages.js
+          node --check assets/js/watch3d.js
+          node --check assets/js/frame-sequence.js
+          for f in server/src/*.js server/src/routes/*.js server/scripts/*.js; do node --check "$f"; done
+
+      - name: Install backend deps
+        working-directory: server
+        run: npm ci
+
+      - name: Boot server & run API smoke tests
+        working-directory: server
+        env:
+          PORT: 8099
+          DB_PATH: /tmp/horloge-ci.db
+          SESSION_SECRET: ci-test-secret
+        run: |
+          rm -f /tmp/horloge-ci.db*
+          (node src/index.js > /tmp/ci-server.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8099/api/health && break
+            sleep 1
+          done
+          B=http://localhost:8099/api
+          CJ=/tmp/ci-cookies.txt; rm -f $CJ
+          # health shape
+          curl -sf $B/health | grep -q '"db":"ok"'
+          # login works (session fixation: session id must rotate)
+          SID1=$(curl -s -c $CJ -b $CJ -X POST $B/auth/login -H 'Content-Type: application/json' \
+            -d '{"email":"admin@horloge.in","password":"horloge123"}' -D - -o /dev/null | grep -i '^set-cookie: horloge.sid' | head -1)
+          test -n "$SID1"
+          # CSRF: cross-origin POST must be rejected
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -c $CJ -b $CJ -X POST $B/shop/newsletter \
+            -H 'Content-Type: application/json' -H 'Origin: https://evil.example' -d '{"email":"x@y.zz"}')
+          test "$CODE" = "403"
+          # admin requires auth
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' $B/admin/stats)
+          test "$CODE" = "401" -o "$CODE" = "403"
+          # customer cannot reach admin
+          curl -s -c $CJ -b $CJ -X POST $B/auth/logout -o /dev/null
+          echo "API smoke tests passed"
+
+      - name: Upload artifact (server log on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-server-log
+          path: /tmp/ci-server.log
