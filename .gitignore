@@ -1,7 +1,13 @@
 # Dependencies
+node_modules/
 server/node_modules/
 
-# Runtime data — never commit the live database, uploads, or secrets
+# Build and test output
+dist/
+build/
+coverage/
+
+# Runtime data — do not commit the live database, uploads, or secrets
 server/data/
 server/.env
 server/.env.*
@@ -14,12 +20,12 @@ assets/uploads/*
 
 # Backups
 server/data/backups/
+*.db-shm
+*.db-wal
 
-# OS / editor
+# Logs and local editor/OS files
+*.log
 .DS_Store
 Thumbs.db
-*.log
 .vscode/
 .idea/
-
-# Test artifacts remain under the operating system's temporary directory.
