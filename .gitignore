@@ -42,3 +42,16 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+# All database files
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+
+# Private credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
