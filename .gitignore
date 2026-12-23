@@ -1,30 +1,43 @@
+
 # Dependencies
 node_modules/
 server/node_modules/
 
-# Build and test output
+# Environment secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Database backups
+server/data/
+server/data/backups/
+*.bak
+*.dump
+
+# User uploads
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Build files
 dist/
 build/
 coverage/
 
-# Runtime data — do not commit the live database, uploads, or secrets
-server/data/
-server/.env
-server/.env.*
-!server/.env.example
-.env
-.env.*
-!.env.example
-assets/uploads/*
-!assets/uploads/.gitkeep
-
-# Backups
-server/data/backups/
-*.db-shm
-*.db-wal
-
-# Logs and local editor/OS files
-*.log
+# System files
 .DS_Store
 Thumbs.db
 .vscode/
